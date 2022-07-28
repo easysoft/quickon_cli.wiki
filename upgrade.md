@@ -4,6 +4,8 @@
 
 ```bash
 kubectl delete -f .qc/data/hack/manifests/plugins/nginx-ingress-controller.yaml
+# 如果执行失败
+cat .qc/data/hack/manifests/plugins/nginx-ingress-controller.yaml  | sed  "s#%{NAMESPACE}%#cne-system#g" | kubectl delete -f -
 # 安装升级ingress
 q manage plugins enable ingress --debug
 ```
